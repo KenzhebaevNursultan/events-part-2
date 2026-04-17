@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ДЗ — Events · Map · stopPropagation · preventDefault</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="grid">
+        <!-- ── 01 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">01</span>
+            <div class="tags">
+              <span class="tag map">forEach</span>
+              <span class="tag event">click</span>
+            </div>
+          </div>
+          <h2>Карточки фруктов</h2>
+          <p class="desc">
+            Есть массив:
+            <code>["🍎 Яблоко", "🍌 Банан", "🍊 Апельсин", "🍇 Виноград"]</code
+            >. Нарисуй карточки через <strong>forEach</strong>. При клике
+            карточка <strong>выделяется</strong> (класс <code>active</code>), а
+            под ними появляется название выбранного фрукта.
+          </p>
+          <div class="hint">
+            Сначала убери <code>active</code> у всех через
+            <code>querySelectorAll</code>, затем добавь нужной карточке.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО</div>
+            <div id="t2-cards" class="row gap8 wrap"></div>
+            <p id="t2-output" class="output"></p>
+          </div>
+        </article>
+
+        <!-- ── 02 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">02</span>
+            <div class="tags"><span class="tag event">click</span></div>
+          </div>
+          <h2>Три кнопки — один счётчик</h2>
+          <p class="desc">
+            Показывай число. Три кнопки: <strong>+1</strong>,
+            <strong>+5</strong>, <strong>+10</strong> — каждая прибавляет своё
+            значение. Кнопка <strong>Сброс</strong> обнуляет счётчик.
+          </p>
+          <div class="hint">
+            Одна переменная <code>let count = 0</code>. У каждой кнопки свой
+            <code>addEventListener("click", ...)</code>.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО</div>
+            <div id="t3-display" class="counter-display">0</div>
+            <div class="row gap8 wrap">
+              <button class="d-btn-outline" id="t3-p1">+1</button>
+              <button class="d-btn-outline" id="t3-p5">+5</button>
+              <button class="d-btn-outline" id="t3-p10">+10</button>
+              <button class="d-btn-ghost" id="t3-reset">Сброс</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── 03 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">03</span>
+            <div class="tags">
+              <span class="tag event">click · toggle</span>
+            </div>
+          </div>
+          <h2>Тёмный режим карточки</h2>
+          <p class="desc">
+            Карточка с текстом. При клике она
+            <strong>переключается</strong> между светлым и тёмным видом через
+            <code>classList.toggle("dark")</code>. Текст тоже меняется: «☀️
+            Светлая» / «🌙 Тёмная».
+          </p>
+          <div class="hint">
+            <code>classList.toggle("dark")</code> сам добавляет класс, если его
+            нет, и убирает, если есть — никаких <code>if</code> не нужно для
+            класса.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО</div>
+            <div id="t4-card" class="toggle-card">
+              <span id="t4-text">☀️ Светлая — нажми меня</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ── 04 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">04</span>
+            <div class="tags">
+              <span class="tag stop">stopPropagation</span>
+            </div>
+          </div>
+          <h2>Список с кнопкой удаления</h2>
+          <p class="desc">
+            Список задач. Клик по <strong>строке</strong> — пишет в лог
+            «Выбрана: [текст]». Клик по кнопке <strong>✕</strong> — удаляет
+            задачу и <strong>не вызывает</strong> обработчик строки.
+          </p>
+          <div class="hint">
+            Внутри обработчика кнопки <code>✕</code> добавь
+            <code>e.stopPropagation()</code>, иначе клик всплывёт до строки.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО — кнопка ✕ не вызывает «Выбрана»</div>
+            <div id="t5-list" class="task-list"></div>
+            <p id="t5-log" class="log">Кликни по задаче или по ✕</p>
+          </div>
+        </article>
+
+        <!-- ── 05 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">05</span>
+            <div class="tags">
+              <span class="tag map">forEach</span>
+              <span class="tag event">click</span>
+            </div>
+          </div>
+          <h2>Палитра цветов</h2>
+          <p class="desc">
+            Массив HEX-цветов. Нарисуй цветные кружки через
+            <strong>forEach</strong>. При клике на кружок — прямоугольник
+            «Предпросмотр» <strong>меняет свой фон</strong> на выбранный цвет.
+          </p>
+          <div class="hint">
+            <code>el.style.background = color</code> — задаёт цвет кружку,
+            <code>preview.style.background = color</code> — меняет предпросмотр
+            при клике.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО</div>
+            <div id="t7-swatches" class="row gap8"></div>
+            <div id="t7-preview" class="color-preview">Предпросмотр</div>
+          </div>
+        </article>
+
+        <!-- ── 06 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">06</span>
+            <div class="tags">
+              <span class="tag prevent">preventDefault</span>
+              <span class="tag map">forEach</span>
+            </div>
+          </div>
+          <h2>Добавить в список</h2>
+          <p class="desc">
+            Форма: поле + кнопка «Добавить». При submit — страница
+            <strong>не перезагружается</strong>, новый элемент добавляется в
+            массив, список <strong>перерисовывается</strong>. Если поле пустое —
+            ничего не делать.
+          </p>
+          <div class="hint">
+            <code>e.preventDefault()</code> → берём значение →
+            <code>array.push(value)</code> → перерисовываем forEach.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО</div>
+            <form id="t8-form">
+              <div class="row gap8">
+                <input
+                  id="t8-input"
+                  class="d-input"
+                  type="text"
+                  placeholder="Новый элемент"
+                />
+                <button class="d-btn" type="submit">Добавить</button>
+              </div>
+            </form>
+            <div id="t8-list" class="item-list"></div>
+          </div>
+        </article>
+
+        <!-- ── 07 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">07</span>
+            <div class="tags">
+              <span class="tag event">click</span>
+              <span class="tag event">dblclick</span>
+            </div>
+          </div>
+          <h2>Одинарный и двойной клик</h2>
+          <p class="desc">
+            Список из 4 заметок.
+            <strong>Одинарный клик</strong> — выделяет заметку (класс
+            <code>selected</code>). <strong>Двойной клик</strong> — удаляет её
+            из массива и перерисовывает список.
+          </p>
+          <div class="hint">
+            Вешай <code>"click"</code> и <code>"dblclick"</code> отдельно на
+            каждый элемент <em>после</em> вставки в DOM.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО — дабл-клик удаляет заметку</div>
+            <div id="t9-list" class="task-list"></div>
+          </div>
+        </article>
+
+        <!-- ── 08 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">08</span>
+            <div class="tags">
+              <span class="tag prevent">preventDefault</span>
+            </div>
+          </div>
+          <h2>Безопасные ссылки</h2>
+          <p class="desc">
+            Три карточки со ссылками (google.com, youtube.com и т.д.). При клике
+            по ссылке — <strong>переход блокируется</strong>, внизу появляется
+            запись:
+            <code>🚫 Переход заблокирован: [адрес]</code>
+          </p>
+          <div class="hint">
+            <code>e.preventDefault()</code>, адрес берёшь из
+            <code>e.target.href</code>.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО — нажми на ссылку</div>
+            <div id="t10-cards" class="row gap8 wrap"></div>
+            <p id="t10-log" class="log">Нажми на ссылку</p>
+          </div>
+        </article>
+
+        <!-- ── 09 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">09</span>
+            <div class="tags">
+              <span class="tag stop">stopPropagation</span>
+              <span class="tag event">click</span>
+            </div>
+          </div>
+          <h2>Выпадающее меню</h2>
+          <p class="desc">
+            Кнопка «Меню ▾» открывает список пунктов. Клик по
+            <strong>пункту</strong> — показывает выбор и закрывает меню. Клик
+            <strong>в любом другом месте</strong> — тоже закрывает меню.
+          </p>
+          <div class="hint">
+            <code>document.addEventListener("click", закрыть)</code> + на кнопку
+            и меню повесь <code>e.stopPropagation()</code>, чтобы их клики не
+            всплывали к document.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО</div>
+            <div id="t11-wrap" class="dropdown-wrap">
+              <button class="d-btn" id="t11-toggle">Меню ▾</button>
+              <div id="t11-menu" class="dropdown"></div>
+            </div>
+            <p id="t11-selected" class="output" style="margin-top: 12px"></p>
+          </div>
+        </article>
+
+        <!-- ── 10 ──────────────────────────────────────────────── -->
+        <article class="card">
+          <div class="card-meta">
+            <span class="num">10</span>
+            <div class="tags">
+              <span class="tag map">forEach</span>
+              <span class="tag event">click</span>
+            </div>
+          </div>
+          <h2>Карточки стран с деталями</h2>
+          <p class="desc">
+            Массив объектов-стран (название, столица, население). Нарисуй
+            карточки через forEach. При клике — карточка
+            <strong>выделяется</strong>, а в панели ниже появляются подробности.
+          </p>
+          <div class="hint">
+            Храни <code>let selectedId = null</code>. При клике обновляй
+            переменную и перерисовывай — та карточка, у которой
+            <code>id === selectedId</code>, получает класс <code>active</code>.
+          </div>
+          <div class="demo">
+            <div class="demo-label">ДЕМО</div>
+            <div id="t12-cards" class="row gap8 wrap"></div>
+            <div id="t12-detail" class="detail-panel">Выбери страну</div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
